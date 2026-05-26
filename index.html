@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jhon Zumaeta | Portfolio - Lead Industrial IoT, Embedded Linux & Firmware Engineer</title>
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #131c2e;
+            --bg-card-hover: #1b2741;
+            --color-text-main: #f1f5f9;
+            --color-text-muted: #94a3b8;
+            --color-primary: #06b6d4;
+            --color-secondary: #38bdf8;
+            --color-accent: #10b981;
+            --border-color: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--color-text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        html[lang="en"] .lang-es {
+            display: none !important;
+        }
+
+        html[lang="es"] .lang-en {
+            display: none !important;
+        }
+
+        .lang-toggle-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .lang-btn {
+            background-color: var(--bg-card);
+            border: 2px solid var(--color-primary);
+            color: var(--color-text-main);
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 10pt;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-btn:hover {
+            transform: scale(1.05);
+            background-color: var(--bg-card-hover);
+        }
+
+        .hero-section {
+            background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.12), transparent 40%),
+                linear-gradient(180deg, #111827 0%, var(--bg-main) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 90px 20px 50px 20px;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-section h1 {
+            font-size: 32pt;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .hero-section h2 {
+            font-size: 16pt;
+            font-weight: 400;
+            color: var(--color-primary);
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .badge-link {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: var(--color-text-main);
+            text-decoration: none;
+            font-size: 10pt;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-link:hover {
+            border-color: var(--color-primary);
+            background-color: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .overview-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .overview-box p {
+            font-size: 11.5pt;
+            color: #cbd5e1;
+            text-align: justify;
+        }
+
+        .tabs-nav {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+            gap: 5px;
+        }
+
+        .tab-radio {
+            display: none;
+        }
+
+        .tab-label {
+            padding: 12px 24px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            font-size: 11pt;
+        }
+
+        .tab-label:hover {
+            color: var(--color-primary);
+        }
+
+        #tab-projects:checked~.tabs-nav label[for="tab-projects"],
+        #tab-experience:checked~.tabs-nav label[for="tab-experience"],
+        #tab-skills:checked~.tabs-nav label[for="tab-skills"] {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        #tab-projects:checked~.content-wrapper #content-projects,
+        #tab-experience:checked~.content-wrapper #content-experience,
+        #tab-skills:checked~.content-wrapper #content-skills {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: #334155;
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.15);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #1e293b;
+        }
+
+        .project-body {
+            padding: 22px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-title {
+            font-size: 13pt;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .project-desc {
+            font-size: 10pt;
+            color: var(--color-text-muted);
+            margin-bottom: 18px;
+            flex-grow: 1;
+            text-align: justify;
+        }
+
+        .project-tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .mini-tag {
+            background-color: #0f172a;
+            color: var(--color-secondary);
+            border: 1px solid #1e293b;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 8.5pt;
+            font-weight: 500;
+        }
+
+        .timeline-container {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 45px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -27px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--bg-main);
+            border: 2px solid var(--color-primary);
+            border-radius: 50%;
+        }
+
+        .time-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .time-title {
+            font-size: 13pt;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .time-company {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .time-date {
+            font-size: 9.5pt;
+            color: var(--color-text-muted);
+            background-color: #0f172a;
+            padding: 2px 10px;
+            border-radius: 12px;
+            border: 1px solid #1e293b;
+        }
+
+        .time-bullets {
+            padding-left: 18px;
+            color: #cbd5e1;
+            font-size: 10.5pt;
+            text-align: justify;
+        }
+
+        .time-bullets li {
+            margin-bottom: 10px;
+        }
+
+        .skills-section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-group-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 22px;
+        }
+
+        .skill-group-title {
+            font-size: 11pt;
+            color: var(--color-primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+        }
+
+        .skill-list-text {
+            font-size: 10.5pt;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: #475569;
+            font-size: 9pt;
+        }
+    </style>
+</head>
+
+<body id="portfolio-body">
+
+    <div class="lang-toggle-container">
+        <button class="lang-btn" onclick="toggleLanguage()">
+            <span class="lang-en">🌐 Translate to Spanish</span>
+            <span class="lang-es">🌐 Traducir a Inglés</span>
+        </button>
+    </div>
+
+    <div class="hero-section">
+        <div class="hero-container">
+            <h1>Jhon Zumaeta</h1>
+            <h2>Lead Industrial IoT, Embedded Linux & Firmware Engineer</h2>
+            <div class="meta-badges">
+                <a class="badge-link" href="mailto:jhond.zumaeta@gmail.com">📧 Email</a>
+                <a class="badge-link" href="https://linkedin.com/in/jhonzumaeta" target="_blank">🔗 LinkedIn</a>
+                <a class="badge-link" href="https://github.com/jzumaeta" target="_blank">🐙 GitHub</a>
+                <a class="badge-link" href="https://www.freelancer.com/u/JhonZumaeta" target="_blank">💼 Freelancer</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+
+        <div class="overview-box">
+            <p class="lang-en">
+                Electronics and Embedded Systems Engineer with **14 years of professional product design and low-level
+                development experience** (spanning since 2012). Specialized in industrial telemetries, custom
+                distributed IoT platforms, real-time deterministic buses (SAS, ccTalk), and customized high-density PCB
+                layouts. Proven track record deploying complex out-of-tree Embedded Linux kernel components, real-time
+                embedded firmware, and massive transaction synchronizers for mission-critical sectors including gaming,
+                enterprise retail logistics, agritech, and scientific medical infrastructure.
+            </p>
+            <p class="lang-es">
+                Ingeniero Electrónico y de Sistemas Embebidos con **14 años de trayectoria sólida en diseño de productos
+                y desarrollo de bajo nivel** (con continuidad desde 2012). Especializado en telemetría industrial,
+                plataformas distribuidas de IoT a medida, buses deterministas en tiempo real (SAS, ccTalk) y ruteo
+                avanzado de PCBs multicapa de alta densidad. Amplia experiencia desplegando componentes de kernel
+                personalizados en Embedded Linux, firmware distribuido en RTOS y sincronizadores transaccionales masivos
+                para sectores de misión crítica como gaming, logística retail corporativa, agrotecnología e
+                instrumentación médico-científica.
+            </p>
+        </div>
+
+        <div class="tabs-wrapper">
+            <input type="radio" name="portfolio-tabs" id="tab-projects" class="tab-radio" checked>
+            <input type="radio" name="portfolio-tabs" id="tab-experience" class="tab-radio">
+            <input type="radio" name="portfolio-tabs" id="tab-skills" class="tab-radio">
+
+            <div class="tabs-nav">
+                <label for="tab-projects" class="tab-label">
+                    <span class="lang-en">📁 Featured Projects</span>
+                    <span class="lang-es">📁 Proyectos Destacados</span>
+                </label>
+                <label for="tab-experience" class="tab-label">
+                    <span class="lang-en">💼 Professional Timeline</span>
+                    <span class="lang-es">💼 Trayectoria Cronológica</span>
+                </label>
+                <label for="tab-skills" class="tab-label">
+                    <span class="lang-en">🛠️ Advanced Skill Matrix</span>
+                    <span class="lang-es">🛠️ Matriz Técnica Avanzada</span>
+                </label>
+            </div>
+
+            <div class="content-wrapper">
+
+                <div id="content-projects" class="tab-content">
+                    <div class="projects-grid">
+
+                        <div class="project-card">
+                            <img class="project-img" src="potenciostato.jpg" alt="Scientific-Grade Potentiostat">
+                            <div class="project-body">
+                                <div class="project-title lang-en">Scientific-Grade Potentiostat (ESP32 Wi-Fi/BLE)</div>
+                                <div class="project-title lang-es">Potenciómetro de Grado Científico (ESP32 Wi-Fi/BLE)
+                                </div>
+                                <div class="project-desc lang-en">Designed low-noise analog AFes, signal conditioning
+                                    stages, and high-resolution 24-bit ADC/DAC nodes for automated blood-lead medical
+                                    diagnostics. Integrated a secure Wi-Fi/BLE communication layer for wireless
+                                    telemetry data extraction. Awarded an international gold medal for health
+                                    innovation.</div>
+                                <div class="project-desc lang-es">Diseño de AFE analógico de bajo ruido,
+                                    acondicionamiento de señal y convertidores ADC/DAC de alta precisión de 24 bits para
+                                    diagnóstico de plomo en sangre. Integración de capas Wi-Fi y BLE para extracción
+                                    inalámbrica de telemetría médica. Galardonado con medalla de oro internacional en
+                                    innovación de salud.</div>
+                                <div class="project-tags-row">
+                                    <span class="mini-tag">ESP-IDF</span>
+                                    <span class="mini-tag">Wi-Fi / BLE</span>
+                                    <span class="mini-tag">Precision Analog</span>
+                                    <span class="mini-tag">KiCad 4-Layer</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <img class="project-img" src="smib-gateway.jpg" alt="Slot-Machine Interface Board">
+                            <div class="project-body">
+                                <div class="project-title lang-en">Slot-Machine Interface Board (SMIB Gateway)</div>
+                                <div class="project-title lang-es">Slot-Machine Interface Board (Gateway SMIB)</div>
+                                <div class="project-desc lang-en">End-to-end hardware architecture and Embedded Linux
+                                    firmware stack for real-time casino telemetries. Developed custom C++ parsing
+                                    libraries handling complex industrial SAS lines over isolated RS485, connecting
+                                    hardware directly to enterprise secure cloud platforms.</div>
+                                <div class="project-desc lang-es">Arquitectura completa de hardware y firmware embebido
+                                    en Linux para telemetría industrial de casinos. Desarrollo de librerías en C++ y
+                                    parseo de protocolo SAS sobre buses aislados RS485 para sincronizar transacciones
+                                    críticas en la nube.</div>
+                                <div class="project-tags-row">
+                                    <span class="mini-tag">Embedded Linux</span>
+                                    <span class="mini-tag">RS485 / SAS</span>
+                                    <span class="mini-tag">Wi-Fi Backhaul</span>
+                                    <span class="mini-tag">C++ Sockets</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <img class="project-img" src="hydroid-submarino.jpg" alt="Underwater Exploration Rig">
+                            <div class="project-body">
+                                <div class="project-title lang-en">Underwater Exploration Rig & Video Telemetry (Chile)
+                                </div>
+                                <div class="project-title lang-es">Inspección Submarina y Telemetría de Video (Chile)
+                                </div>
+                                <div class="project-desc lang-en">Linux-SBC processing module handling real-time
+                                    high-fidelity video streams. Engineered underlying FFMPEG pipelines, sensor
+                                    ingestion scripts, and customized sub-bus communication (I2C/UART) packed into
+                                    industrial raw TCP streams.</div>
+                                <div class="project-desc lang-es">Sistema de control montado en SBC Linux para la
+                                    captura y transmisión de flujos multimedia de alta fidelidad integrando pipelines de
+                                    FFMPEG nativos y telemetría de sensores sub-buses (UART/I2C) empaquetados sobre TCP
+                                    industrial.</div>
+                                <div class="project-tags-row">
+                                    <span class="mini-tag">Qt C++</span>
+                                    <span class="mini-tag">FFMPEG Pipeline</span>
+                                    <span class="mini-tag">Industrial Ethernet</span>
+                                    <span class="mini-tag">UART/I2C</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <img class="project-img" src="eink-glance.jpg" alt="Smart E-Ink Display Frame">
+                            <div class="project-body">
+                                <div class="project-title lang-en">Ultra-Low Power Smart E-Ink Frame (Germany)</div>
+                                <div class="project-title lang-es">Smart E-Ink Display de Ultra Bajo Consumo (Alemania)
+                                </div>
+                                <div class="project-desc lang-en">Ultra-low power smart display MVP driven by the Nordic
+                                    nRF52832 SoC. Owned the hardware layout in KiCad, tuning aggressive deep-sleep
+                                    architecture thresholds and custom low-latency BLE 5.0 synchronization profiles.
+                                </div>
+                                <div class="project-desc lang-es">Desarrollo de MVP de consumo ultra bajo basado en SoC
+                                    Nordic nRF52832. Ruteo de hardware en KiCad, optimización de estados de sueño
+                                    profundos de hardware y desarrollo de perfiles BLE 5.0 personalizados para la
+                                    sincronización de datos.</div>
+                                <div class="project-tags-row">
+                                    <span class="mini-tag">nRF52832</span>
+                                    <span class="mini-tag">BLE 5.0 Custom</span>
+                                    <span class="mini-tag">Deep Sleep</span>
+                                    <span class="mini-tag">SPI / Low-Power</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <img class="project-img" src="garden-lora.jpg" alt="Industrial Smart Irrigation">
+                            <div class="project-body">
+                                <div class="project-title lang-en">Industrial Smart Irrigation & LoRa/MQTT Node (Turkey)
+                                </div>
+                                <div class="project-title lang-es">Riego Industrial Automatizado LoRa/MQTT (Turquía)
+                                </div>
+                                <div class="project-desc lang-en">Distributed agricultural automation node based on
+                                    ESP32 microcontrollers. Structured MQTT transactional communication payloads over
+                                    Wi-Fi, and implemented a backup LoRa/LoRaWAN link for telemetry in remote rural
+                                    scenarios.</div>
+                                <div class="project-desc lang-es">Controlador agrícola inteligente distribuido basado en
+                                    ESP32 con capas de comunicación ligera bajo protocolo MQTT sobre Wi-Fi y canal de
+                                    respaldo de largo alcance vía LoRa/LoRaWAN para escenarios rurales remotos.</div>
+                                <div class="project-tags-row">
+                                    <span class="mini-tag">ESP32 MCU</span>
+                                    <span class="mini-tag">MQTT / Wi-Fi</span>
+                                    <span class="mini-tag">LoRaWAN Link</span>
+                                    <span class="mini-tag">Bluetooth Comm</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <img class="project-img" src="estetoscopio-ecosamay.jpg" alt="Ecosamay Digital Stethoscope">
+                            <div class="project-body">
+                                <div class="project-title lang-en">Ecosamay Wireless Digital Stethoscope</div>
+                                <div class="project-title lang-es">Estetoscopio Digital Inalámbrico Ecosamay</div>
+                                <div class="project-desc lang-en">Wireless acoustic biosensing stethoscope targeting
+                                    early pediatric pneumonia screening. Managed MEMS microphone matching, discrete
+                                    audio codecs, and custom high-fidelity real-time audio broadcasting over Bluetooth
+                                    (Classic/A2DP).</div>
+                                <div class="project-desc lang-es">Dispositivo médico inalámbrico para la detección
+                                    temprana de neumonía pediátrica. Integración de micrófono MEMS, códecs de audio
+                                    dedicados y transmisión de audio en tiempo real y alta fidelidad mediante perfiles
+                                    Bluetooth (Classic/A2DP).</div>
+                                <div class="project-tags-row">
+                                    <span class="mini-tag">Audio Codec</span>
+                                    <span class="mini-tag">Bluetooth A2DP</span>
+                                    <span class="mini-tag">MEMS Mic</span>
+                                    <span class="mini-tag">Medical Devices</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div id="content-experience" class="tab-content">
+                    <div class="timeline-container">
+
+                        <div class="timeline-item">
+                            <div class="time-header">
+                                <div class="time-title">Embedded Systems & IIoT Engineer <span class="time-company">@
+                                        GDP Studios</span></div>
+                                <div class="time-date">Feb 2025 - Present</div>
+                            </div>
+                            <ul class="time-bullets lang-en">
+                                <li>Authored out-of-tree Linux peripheral character device drivers targeting thermal
+                                    printers, implementing circular ring-buffers to guarantee concurrency.</li>
+                                <li>Refactored industrial SAS/ccTalk communication modules over galvanically isolated
+                                    RS485 lines, reducing latency by 50% on multi-node casino networks.</li>
+                                <li>Orchestrated cross-compilation Toolchains (GCC 4.x/8.x) inside Docker environments
+                                    to migrate legacy applications into high-performance Advantech and Axiomtek
+                                    platforms.</li>
+                                <li>Implemented secure networking backhauls via Unix Sockets, raw TCP data caching
+                                    mechanisms, and TLS tunnels.</li>
+                            </ul>
+                            <ul class="time-bullets lang-es">
+                                <li>Desarrollo de drivers de caracteres fuera de árbol para Linux enfocados en
+                                    periféricos e impresoras térmicas, usando buffers circulares para garantizar
+                                    concurrencia.</li>
+                                <li>Refactorización completa de submódulos de comunicación SAS/ccTalk sobre líneas
+                                    industriales RS485 aisladas, disminuyendo los tiempos de respuesta del bus en un
+                                    50%.</li>
+                                <li>Congelamiento de toolchains de compilación cruzada en contenedores Docker para
+                                    migrar software heredado de Quixant a plataformas industriales modernas x86-64 de
+                                    Advantech y Axiomtek.</li>
+                                <li>Implementación de sockets Unix seguros, algoritmos distribuidos de buffering local y
+                                    túneles TLS para la transmisión ininterrumpida de eventos.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="time-header">
+                                <div class="time-title">Embedded Linux & Systems Specialist <span class="time-company">@
+                                        Independent Consultant</span></div>
+                                <div class="time-date">May 2024 - Jan 2025</div>
+                            </div>
+                            <ul class="time-bullets lang-en">
+                                <li>Consulted for international R&D sectors (including Blueberry Consultants, UK),
+                                    developing secure firmware for automated access gates and medical diagnostics
+                                    platforms.</li>
+                                <li>Engineered multi-layer impedance-controlled layouts in KiCad, combining high-current
+                                    power stages (Buck converters) and low-noise analog paths.</li>
+                                <li>Implemented local wireless data provisioning pipelines over Bluetooth Low Energy
+                                    (BLE 5.0) and dual-band Wi-Fi channels for rapid configuration of hardware targets.
+                                </li>
+                            </ul>
+                            <ul class="time-bullets lang-es">
+                                <li>Consultoría internacional para investigación y desarrollo (incluyendo Blueberry
+                                    Consultants, Reino Unido), optimizando código de bajo nivel en sistemas de seguridad
+                                    y salud de alta gama.</li>
+                                <li>Diseño avanzado de PCBs de 4 capas con control de impedancia en KiCad, mitigando
+                                    ruido electromagnético en señales analógicas sensibles e integrando etapas de
+                                    potencia conmutadas.</li>
+                                <li>Desarrollo de canales inalámbricos locales mediante BLE 5.0 y Wi-Fi para la
+                                    provisión segura de credenciales de red y telemetría inicial de dispositivos de
+                                    campo.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="time-header">
+                                <div class="time-title">Senior Firmware & IoT Engineer <span class="time-company">@
+                                        CoolR Group</span></div>
+                                <div class="time-date">Mar 2023 - Apr 2024</div>
+                            </div>
+                            <ul class="time-bullets lang-en">
+                                <li>Architected modular low-power firmware frameworks for massive fleets of edge cameras
+                                    driving cellular IoT modems (Quectel BG95 with LTE-M, NB-IoT, and fallback GSM).
+                                </li>
+                                <li>Reduced cellular data packet overhead by 35% by encapsulating images and telemetry
+                                    strings into lightweight MQTT-SN and CoAP payloads.</li>
+                                <li>Analyzed multi-threaded FreeRTOS scheduling environments to fix critical memory
+                                    corruptions, deadlocks, and race conditions using GDB and J-Link trace tracking.
+                                </li>
+                            </ul>
+                            <ul class="time-bullets lang-es">
+                                <li>Arquitectura de firmware modular de ultra bajo consumo para flotas globales de
+                                    cámaras perimetrales basadas en procesadores ARM Cortex-M y módems celulares Quectel
+                                    BG95 (LTE-M/NB-IoT).</li>
+                                <li>Optimización del consumo de datos móviles en un 35% mediante la indestructuración de
+                                    cargas eficientes e integración de protocolos MQTT-SN and CoAP sobre redes
+                                    restringidas.</li>
+                                <li>Análisis profundo en entornos FreeRTOS multitarea, eliminando fugas de memoria y
+                                    condiciones de carrera complejas usando depuración avanzada con GDB.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="time-header">
+                                <div class="time-title">Point-of-Sale Developer <span class="time-company">@ Cencosud
+                                        S.A.</span></div>
+                                <div class="time-date">Dec 2020 - Mar 2023</div>
+                            </div>
+                            <ul class="time-bullets lang-en">
+                                <li>Maintained enterprise transaction pipelines on secure IBM 4690 OS architectures
+                                    utilizing CBASIC across flagship supermarket operations (Wong & Metro).</li>
+                                <li>Developed local socket-based synchronization routines to guarantee uninterrupted
+                                    point-of-sale operations during total connection failure windows.</li>
+                                <li>Automated patch compilation and remote mass-deployment systems via custom Python and
+                                    Bash tools, reducing maintenance window operations time by 60%.</li>
+                            </ul>
+                            <ul class="time-bullets lang-es">
+                                <li>Soporte y extensión del sistema transaccional crítico en sistemas operativos
+                                    dedicados IBM 4690 OS mediante programación en CBASIC para supermercados Wong y
+                                    Metro.</li>
+                                <li>Desarrollo de sincronizadores de datos locales basados en sockets de red para
+                                    mantener la integridad operativa del POS frente a caídas imprevistas de la conexión
+                                    principal.</li>
+                                <li>Diseño de scripts avanzados en Python y Bash para automatizar la compilación cruzada
+                                    e implementación remota de parches de seguridad, reduciendo tiempos operativos en un
+                                    60%.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="time-header">
+                                <div class="time-title">Firmware & Software Network Engineer <span
+                                        class="time-company">@ System Entertainment Solutions</span></div>
+                                <div class="time-date">Dec 2013 - Mar 2019</div>
+                            </div>
+                            <ul class="time-bullets lang-en">
+                                <li>Engineered custom hardware interfaces and multi-drop communication sub-buses over
+                                    industrial RS485, incorporating full galvanic isolation stages to cut field device
+                                    burnouts by 95%.</li>
+                                <li>Designed custom network bootloader architectures, allowing high-speed parallel
+                                    firmware updates across multi-node arrays, cutting servicing times by 80%.</li>
+                                <li>Programmed banking-grade transaction handling logic, Ticket-In/Ticket-Out (TITO)
+                                    parsing matrixes, and integrated long-range SIM900 GSM/GPRS data links in raw C++.
+                                </li>
+                            </ul>
+                            <ul class="time-bullets lang-es">
+                                <li>Ingeniería de hardware y buses de datos RS485 para telemetría centralizada,
+                                    acoplando aislamiento óptico y galvánico para mitigar daños por picos de tensión en
+                                    salas en un 95%.</li>
+                                <li>Diseño e implementación de protocolos bootloader por red en buses distribuidos
+                                    Master/Slave, reduciendo los tiempos de actualización física en sitio en un 80%.
+                                </li>
+                                <li>Programación nativa en C++ de lógicas transaccionales de alta seguridad, matrices de
+                                    validación de tickets (TITO) e integración de enlaces celulares inalámbricos usando
+                                    módulos SIM900.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="time-header">
+                                <div class="time-title">Electronics Engineer Intern <span class="time-company">@ New Age
+                                        Projects S.A.C.</span></div>
+                                <div class="time-date">Mar 2012 - Nov 2013</div>
+                            </div>
+                            <ul class="time-bullets lang-en">
+                                <li>Assisted in the rapid prototyping and full lifecycle assembly of automated control
+                                    hardware tailored for industrial printing machinery.</li>
+                                <li>Developed bare-metal microcontroller firmware in embedded C targeting Atmel AVR
+                                    (ATmega) and microchip platforms, optimizing low-level registers, Timers, and UART
+                                    lines.</li>
+                                <li>Executed physical diagnostic testing, signal tracing using oscilloscopes, and
+                                    hand-soldering of multi-layer surface-mount prototypes.</li>
+                            </ul>
+                            <ul class="time-bullets lang-es">
+                                <li>Asistencia técnica en el prototipado rápido y ensamblaje de módulos de control
+                                    electrónico automatizado para maquinaria de la industria gráfica e imprentas.</li>
+                                <li>Desarrollo de firmware bare-metal en C para microcontroladores Atmel AVR y PIC,
+                                    manipulando directamente registros, temporizadores y comunicaciones UART básicas.
+                                </li>
+                                <li>Ejecución de pruebas de diagnóstico en campo, rastreo de señales
+                                    analógicas/digitales con osciloscopio y soldadura manual SMD de prototipos
+                                    iniciales.</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div id="content-skills" class="tab-content">
+                    <div class="skills-section-grid">
+
+                        <div class="skill-group-card">
+                            <div class="skill-group-title">IoT Connectivity & Networking</div>
+                            <div class="skill-list-text"><strong>Wireless Protocols:</strong> LTE-M, NB-IoT, Cellular
+                                GSM/GPRS (Quectel BG95, SIM900), Wi-Fi (802.11 b/g/n/ac/ax), Bluetooth Low Energy (BLE
+                                4.2/5.0, Custom Profiles), Bluetooth Classic (A2DP, SPP), LoRa /
+                                LoRaWAN.<br><strong>Wired & Industrial Buses:</strong> Isolated RS485, RS232, CAN Bus,
+                                SPI, QSPI, I2C, UART, Ethernet TCP/IP Sockets, TLS, MQTT, MQTT-SN, CoAP, HTTP.</div>
+                        </div>
+
+                        <div class="skill-group-card">
+                            <div class="skill-group-title">Programming Languages</div>
+                            <div class="skill-list-text"><strong>Advanced:</strong> C, C++ (OOP, RAII, explicit memory
+                                management, dynamic/shared libraries, multi-threading, posix threads).<br><strong>Strong
+                                    Experience:</strong> Python, Bash Scripting, Go, Windows
+                                Batch.<br><strong>Low-Level/Legacy:</strong> Assembly (x86-64, PIC, AVR ASM), CBASIC.
+                            </div>
+                        </div>
+
+                        <div class="skill-group-card">
+                            <div class="skill-group-title">Operating Systems & Kernel Debugging</div>
+                            <div class="skill-list-text">Embedded Linux architectures, device tree tailoring,
+                                out-of-tree kernel modules runtime handling, system profiling, detailed process analysis
+                                inside the <code>/proc</code> filesystem tree. Advanced tracking via
+                                <code>dmesg, lsof, fuser, strace, gdb</code>. FreeRTOS multitasking environments &
+                                complex Bare-Metal optimization.</div>
+                        </div>
+
+                        <div class="skill-group-card">
+                            <div class="skill-group-title">Hardware & PCB Development (EDA)</div>
+                            <div class="skill-list-text"><strong>KiCad Expert</strong>, Altium Designer. 2 and 4-layer
+                                impedance-controlled layouts, precise differential pair routing for high-speed signals,
+                                galvanic/optical isolation barrier designs, high-current paths, switching power supplies
+                                (Buck converters/LDOs), low-noise analog signal conditioning, EMI/EMC reduction
+                                strategies.</div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer">
+            <span class="lang-en">© 2026 Jhon Zumaeta. Driven by static web standards and securely hosted via GitHub
+                Pages.</span>
+            <span class="lang-es">© 2026 Jhon Zumaeta. Desarrollado con tecnologías web estáticas y alojado de forma
+                segura en GitHub Pages.</span>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleLanguage() {
+            var currentLang = document.documentElement.getAttribute('lang');
+            if (currentLang === 'en') {
+                document.documentElement.setAttribute('lang', 'es');
+            } else {
+                document.documentElement.setAttribute('lang', 'en');
+            }
+        }
+        document.documentElement.setAttribute('lang', 'en');
+    </script>
+
+</body>
+
+</html>
